@@ -102,3 +102,17 @@ informed: Команда разработки FinanceTracker (Junior Java Develo
 
 ## Контекст и решение
 Для обеспечения тестируемости, точности финансовых расчётов и времени отклика < 200 мс зафиксировано строгое однонаправленное взаимодействие слоёв: `Presentation (JavaFX / MVVM) -> Service (валидация BigDecimal, расчёт баланса, CSV) -> DAO (SQLite WAL)`. Удаление транзакций защищено обязательным модальным подтверждением на уровне UI и журналированием в `finance_app.log`.
+
+---
+
+# ADR-003: Статическая структура, изоляция DAO-слоя и упаковка FinanceTracker в JAR
+
+* **status:** accepted
+* **date:** 2026-12-08
+* **decision-makers:** Богдан М. А. (Архитектор / Lead Java Developer)
+
+## Контекст и решение
+Для обеспечения слабой связности модулей и переносимости десктопного приложения приняты следующие решения по статической архитектуре:
+1. **Изоляция доступа к данным:** слой бизнес-логики (`TransactionService`, `BalanceCalculatorService`, `AnalyticsService`) зависит только от интерфейсов `ITransactionDao` и `ICategoryDao`, а не от конкретных реализаций JDBC/SQLite.
+2. **Контракты компонентов:** взаимодействие между подсистемами `Presentation (JavaFX)` и `Java Core / DAO` строится через явные интерфейсы (`ITransactionService`, `IAnalyticsService`, `ICsvExportService`) в нотации «шар-розетка».
+3. **Развертывание:** приложение поставляется в виде единого переносимого артефакта `finance-tracker.jar` для среды `JVM (Java SE 17+ / JavaFX Runtime)` с локальным хранением базы данных `finance.db` (SQLite WAL), журнала `finance_app.log` и отчетов CSV в файловой системе ОС.
