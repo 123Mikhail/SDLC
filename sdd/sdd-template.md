@@ -181,6 +181,17 @@
 
 ## 6. Динамические проектные представления (UML, версия 0.3)
 
+## 7. Статические структурные представления (UML, версия 0.4)
+
+### Диаграмма классов
+![Class Diagram](../images/class-diagram.png)
+
+### Диаграмма компонентов
+![Component Diagram](../images/Component-diagram.png)
+
+### Диаграмма развертывания
+![Deployment Diagram](../images/Deployment-diagram.png)
+
 * **Диаграмма вариантов использования:** ![Use Case](../images/use-case.png)
 * **Диаграмма активности:** ![Activity](../images/activity.png)
 * **Диаграмма состояний:** ![State Machine](../images/state-machine.png)
