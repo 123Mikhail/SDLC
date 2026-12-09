@@ -365,3 +365,10 @@ package FinanceTrackerUI {
 ![Структурная схема UI на SysML](../images/finance-sysml-ui.png)
 
 Примечание: Настоящий графический макет разработан на этапе анализа бизнес-требований для наглядности, а его формальная системная структурная спецификация на языке SysMLv2 приведена в подразделе 3.1.1 согласно требованиям СТП 01–2024 БГУИР.
+
+---
+
+### Архитектурные и структурные модели (UML, ЛР № 6)
+* Диаграмма классов: [class-diagram.png](../images/class-diagram.png)
+* Диаграмма компонентов: [component-diagram.png](../images/component-diagram.png)
+* Диаграмма развертывания: [deployment-diagram.png](../images/deployment-diagram.png)
