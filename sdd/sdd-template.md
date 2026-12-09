@@ -187,3 +187,15 @@
 * **Диаграмма последовательности:** ![Sequence](../images/sequence.png)
 
 Подробные спецификации вынесены в `docs/glossary.md`, `docs/additional-specs.md`, `docs/use-cases.md` и `diagrams/finance-tracker-ui.sysml`.
+
+
+## 7. Статические структурные представления (UML, версия 0.4)
+
+### Диаграмма классов
+![Class Diagram](../images/Class-diagram.pdf)
+
+### Диаграмма компонентов
+![Component Diagram](../images/Component-diagram.pdf)
+
+### Диаграмма развертывания
+![Deployment Diagram](../images/Deployment-diagram.pdf)
